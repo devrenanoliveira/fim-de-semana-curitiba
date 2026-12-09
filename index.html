@@ -3,6 +3,31 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script>
+/* Correção para o modo "site para computador" do navegador: nesse modo a
+   viewport fica com ~980px mesmo na tela do celular e a página inteira
+   encolhe. Detecta pela largura física da tela (screen.width continua
+   sendo a do aparelho) e compensa com zoom + layout compacto forçado. */
+(function(){
+  function corrigir(){
+    var el = document.documentElement;
+    el.classList.remove('force-compact');
+    el.style.zoom = '';
+    try{
+      var sw = window.screen ? window.screen.width : 0;
+      var sh = window.screen ? window.screen.height : 0;
+      var menor = Math.min(sw || 9999, sh || 9999);
+      var toque = (navigator.maxTouchPoints || 0) > 0 || /Android|iPhone|iPad/i.test(navigator.userAgent || '');
+      if(sw && menor <= 680 && window.innerWidth >= 900 && toque){
+        el.classList.add('force-compact');
+        el.style.zoom = String(Math.round((window.innerWidth / sw) * 100) / 100);
+      }
+    }catch(e){}
+  }
+  corrigir();
+  window.addEventListener('orientationchange', function(){ setTimeout(corrigir, 350); });
+})();
+</script>
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Fim de semana em Curitiba — 11 a 13 de dezembro</title>
@@ -30,6 +55,7 @@
   a{color:var(--blue)}
   button{min-height:44px}
   img{display:block;max-width:100%}
+  html,body{overflow-x:clip}
 
   /* HERO */
   .hero{position:relative;min-height:62svh;display:flex;align-items:flex-end;overflow:hidden;background:#0f172a}
@@ -130,6 +156,60 @@
   footer a{font-weight:700}
   .sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .sources a{background:var(--surface);border:1px solid var(--line);padding:9px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:13px;display:inline-flex;align-items:center;min-height:36px}
+
+  /* CELULAR — ajustes finos para telas estreitas */
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .hero{min-height:54svh}
+    .hero-inner{padding:22px 16px 20px}
+    .hero p{font-size:16px}
+    .section-head{margin:28px 0 12px}
+    .section-head h2{font-size:26px}
+    .chip{padding:9px 13px;font-size:13.5px}
+    .day-badge{min-width:68px;padding:8px 10px}
+    .strip-row .when{white-space:normal}
+    .card-body{padding:14px}
+    .pick{padding:16px}
+    .roteiro article{padding:16px}
+  }
+
+  /* LAYOUT COMPACTO FORÇADO — aplicado pelo script do <head> quando a tela
+     física é de celular mas a viewport está larga (modo desktop do navegador).
+     Tamanhos em vw: valem o mesmo tamanho físico com ou sem o zoom aplicado. */
+  .force-compact .picks,.force-compact .grid,.force-compact .roteiro{grid-template-columns:1fr;gap:3.6vw}
+  .force-compact .strip-row{grid-template-columns:1fr}
+  .force-compact .wrap{padding:0 5vw}
+  .force-compact .hero-inner{padding:28px 5vw 26px}
+  .force-compact body{font-size:4.1vw}
+  .force-compact .hero h1{font-size:10.7vw}
+  .force-compact .hero p{font-size:4.3vw;max-width:none}
+  .force-compact .hero-date,.force-compact .hero-meta span{font-size:3.3vw}
+  .force-compact .alert{font-size:3.7vw}
+  .force-compact .alert p{font-size:3.7vw}
+  .force-compact .section-head h2{font-size:7.6vw}
+  .force-compact .section-head p{font-size:3.6vw}
+  .force-compact .pick .num{font-size:8.6vw}
+  .force-compact .pick h3{font-size:4.6vw}
+  .force-compact .pick p{font-size:3.6vw}
+  .force-compact .chip{font-size:3.6vw;padding:2.3vw 3.8vw}
+  .force-compact .chip,.force-compact .btn{min-height:11vw}
+  .force-compact .count{font-size:3.3vw}
+  .force-compact .day-badge b{font-size:6.6vw}
+  .force-compact .day-badge span{font-size:2.8vw}
+  .force-compact .day-head h2{font-size:5.6vw}
+  .force-compact .day-head p{font-size:3.6vw}
+  .force-compact .card h3{font-size:4.8vw}
+  .force-compact .meta{font-size:3.6vw}
+  .force-compact .desc{font-size:3.7vw}
+  .force-compact .tag{font-size:2.8vw}
+  .force-compact .btn{font-size:3.6vw}
+  .force-compact .strip-row h3{font-size:4.1vw}
+  .force-compact .strip-row p{font-size:3.6vw}
+  .force-compact .strip-row .when{font-size:3.3vw;white-space:normal}
+  .force-compact .roteiro h3{font-size:4.1vw}
+  .force-compact .roteiro p,.force-compact .roteiro ol{font-size:3.7vw}
+  .force-compact footer{font-size:3.4vw}
+  .force-compact .sources a{font-size:3.3vw}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0F172A">
